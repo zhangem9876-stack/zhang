@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>销售出库日报原型</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.0/marked.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>销售出库日报原型</h1>
+    <p>CSV 多数据集导入 → 预览确认 → 清洗标准化 → 自然语言洞察 → 日报查看</p>
+  </header>
+
+  <div class="container">
+    <div class="steps" id="steps">
+      <div class="step active" data-step="1">① 上传 CSV</div>
+      <div class="step" data-step="2">② 查看预览</div>
+      <div class="step" data-step="3">③ 确认清洗</div>
+      <div class="step" data-step="4">④ 日报查看</div>
+    </div>
+
+    <!-- Step 1: Upload -->
+    <section class="card" id="panel-upload">
+      <h2>上传原始数据集</h2>
+      <div class="alert alert-info">
+        支持一次上传多个 CSV。示例数据位于仓库 <code>prototype/data/</code> 目录。
+      </div>
+      <label class="upload-zone" id="drop-zone">
+        <input type="file" id="file-input" accept=".csv" multiple>
+        <div>点击或拖拽 CSV 文件到此处</div>
+        <div style="color:var(--muted);font-size:0.85rem;margin-top:8px">出库主表 + 映射表，最多 10 个文件</div>
+      </label>
+      <ul class="file-list" id="file-list"></ul>
+      <div class="actions">
+        <button class="btn btn-primary" id="btn-to-preview" disabled>下一步：查看数据预览</button>
+        <button class="btn btn-secondary" id="btn-load-samples">加载示例数据</button>
+      </div>
+    </section>
+
+    <!-- Step 2: Preview -->
+    <section class="card hidden" id="panel-preview">
+      <h2>数据预览（确认前不清洗）</h2>
+      <div class="preview-panel" id="preview-content"></div>
+      <div class="actions">
+        <button class="btn btn-secondary" id="btn-back-upload">返回上传</button>
+        <button class="btn btn-primary" id="btn-to-confirm">我已查看，进入确认</button>
+      </div>
+    </section>
+
+    <!-- Step 3: Confirm -->
+    <section class="card hidden" id="panel-confirm">
+      <h2>确认并开始数据清洗</h2>
+      <div class="alert alert-warn">
+        点击下方「确认开始清洗」后，将执行区域/渠道标准化与聚合计算，并生成销售日报。
+      </div>
+      <div class="summary-cards" id="confirm-summary"></div>
+      <div class="actions">
+        <button class="btn btn-danger" id="btn-cancel">取消</button>
+        <button class="btn btn-primary" id="btn-confirm-clean">确认开始清洗</button>
+      </div>
+    </section>
+
+    <!-- Step 4: Report -->
+    <section class="card hidden" id="panel-report">
+      <h2>区域/渠道销售日报</h2>
+      <div class="summary-cards" id="report-summary"></div>
+      <div class="report-body preview-panel" id="report-content"></div>
+      <div class="actions">
+        <button class="btn btn-secondary" id="btn-download-md">下载 Markdown</button>
+        <button class="btn btn-primary" id="btn-restart">重新上传</button>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    原型对应 Dify Cloud 工作流 · 详见 docs/REQ-*.md 与 prototype/dify/WORKFLOW-SETUP.md
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
